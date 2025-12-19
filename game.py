@@ -5,6 +5,7 @@ from data import ARTIFACTS, SWORD_PRICES, SWORD_DAMAGE
 from player import Player
 from mob import Mob
 from widget import Widget
+from save_manager import SaveManager
 
 class Game:
     def __init__(self):
@@ -30,6 +31,9 @@ class Game:
 
         # Widget pour l'interface
         self.widget = Widget()
+
+        # Gestionnaire de sauvegarde des meilleurs scores
+        self.save_manager = SaveManager()
 
         # Charger l'image de fond
         try:
@@ -122,6 +126,11 @@ class Game:
                 health = self.player.dammage_life(dammage_mob)
                 self.mob_attack_cooldown = 60  # 1 seconde entre chaque attaque
                 if health <= 0:
+                    # Sauvegarder les meilleurs scores
+                    self.save_manager.update_best_scores(
+                        self.player.coins,
+                        len(self.player.inventory)
+                    )
                     self.show_death_menu = True
                     self.running = False
                 break  # Une seule attaque a la fois
@@ -163,8 +172,13 @@ class Game:
                         elif event.key == pygame.K_q:
                             game_loop = False
 
-                # Afficher le menu de mort
-                self.widget.draw_death_menu(self.screen, self.player)
+                # Afficher le menu de mort avec les meilleurs scores
+                self.widget.draw_death_menu(
+                    self.screen,
+                    self.player,
+                    self.save_manager.get_best_coins(),
+                    self.save_manager.get_best_artifacts()
+                )
                 pygame.display.flip()
                 continue
 

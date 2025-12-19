@@ -281,7 +281,7 @@ class Widget:
         text = self.small_font.render("Appuyez sur P pour fermer", True, YELLOW)
         screen.blit(text, (SCREEN_WIDTH // 2 - 130, SCREEN_HEIGHT - 50))
 
-    def draw_death_menu(self, screen, player):
+    def draw_death_menu(self, screen, player, best_coins=0, best_artifacts=0):
         """Dessiner le menu de mort"""
         overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
         overlay.set_alpha(220)
@@ -290,18 +290,28 @@ class Widget:
 
         # Titre
         title = self.font.render("VOUS ETES MORT!", True, RED)
-        screen.blit(title, (SCREEN_WIDTH // 2 - 150, 200))
+        screen.blit(title, (SCREEN_WIDTH // 2 - 150, 150))
 
-        # Stats
+        # Stats actuelles
         stats1 = self.small_font.render(f"Pieces collectees: {player.coins}", True, YELLOW)
-        screen.blit(stats1, (SCREEN_WIDTH // 2 - 120, 270))
+        screen.blit(stats1, (SCREEN_WIDTH // 2 - 120, 220))
 
         stats2 = self.small_font.render(f"Artefacts trouves: {len(player.inventory)}", True, YELLOW)
-        screen.blit(stats2, (SCREEN_WIDTH // 2 - 130, 300))
+        screen.blit(stats2, (SCREEN_WIDTH // 2 - 130, 250))
+
+        # Meilleurs scores
+        best_title = self.small_font.render("--- MEILLEURS SCORES ---", True, WHITE)
+        screen.blit(best_title, (SCREEN_WIDTH // 2 - 130, 300))
+
+        best1 = self.small_font.render(f"Record pieces: {best_coins}", True, GOLD)
+        screen.blit(best1, (SCREEN_WIDTH // 2 - 100, 330))
+
+        best2 = self.small_font.render(f"Record artefacts: {best_artifacts}", True, GOLD)
+        screen.blit(best2, (SCREEN_WIDTH // 2 - 120, 360))
 
         # Instructions
         restart_text = self.small_font.render("Appuyez sur R pour recommencer", True, GREEN)
-        screen.blit(restart_text, (SCREEN_WIDTH // 2 - 170, 370))
+        screen.blit(restart_text, (SCREEN_WIDTH // 2 - 170, 420))
 
         quit_text = self.small_font.render("Appuyez sur Q pour quitter", True, WHITE)
-        screen.blit(quit_text, (SCREEN_WIDTH // 2 - 150, 410))
+        screen.blit(quit_text, (SCREEN_WIDTH // 2 - 150, 450))
